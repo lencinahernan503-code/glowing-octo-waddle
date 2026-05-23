@@ -62,6 +62,7 @@ export default function NotificationsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
+      <div className="max-w-lg mx-auto">
       <div className="bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between sticky top-0 z-10">
         <h1 className="text-lg font-bold text-gray-900">Notificaciones</h1>
         {unreadCount > 0 && (
@@ -108,6 +109,7 @@ export default function NotificationsPage() {
           ))}
         </ul>
       )}
+      </div>
     </div>
   );
 }
