@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { ArrowLeft, Send, Package, CheckCheck, Check } from "lucide-react";
 import { Product } from "@/types";
+import { API_URL } from "@/lib/config";
 
 interface Message {
   id: number;
@@ -53,7 +54,7 @@ function ChatContent() {
   const [sending, setSending] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const API = API_URL;
 
   useEffect(() => { hydrate(); }, [hydrate]);
 

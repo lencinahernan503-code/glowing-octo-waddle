@@ -4,6 +4,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { Product } from "@/types";
 import { Search, Eye, EyeOff, ExternalLink } from "lucide-react";
+import { API_URL } from "@/lib/config";
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -38,7 +39,7 @@ export default function AdminProductsPage() {
     }
   };
 
-  const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const API = API_URL;
 
   return (
     <div className="p-8">

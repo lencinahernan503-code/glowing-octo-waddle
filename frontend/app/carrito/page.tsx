@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Trash2, ShoppingBag, ArrowLeft, Minus, Plus } from "lucide-react";
 import Link from "next/link";
+import { API_URL } from "@/lib/config";
 
 export default function CartPage() {
   const { items, remove, updateQuantity, total } = useCart();
   const { user } = useAuth();
   const router = useRouter();
-  const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const API = API_URL;
 
   const handleCheckout = () => {
     if (!user) { router.push("/auth/login"); return; }

@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import { api } from "@/lib/api";
 import { ArrowLeft, Camera, X, Save } from "lucide-react";
+import { API_URL } from "@/lib/config";
 
 const CATEGORIES = [
   { value: "remeras", label: "Remeras / Tops" },
@@ -25,7 +26,7 @@ const GENDERS = [
   { value: "unisex", label: "Unisex" },
   { value: "nino", label: "Niño/a" },
 ];
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = API_URL;
 
 export default function EditProductPage() {
   const { id } = useParams();

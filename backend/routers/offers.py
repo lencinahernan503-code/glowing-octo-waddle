@@ -9,12 +9,13 @@ from models.offer import Offer, OfferStatus
 from models.message import Message
 from schemas.offer import OfferCreate, OfferRespond, OfferOut
 from routers.notifications import create_notification
+from core.config import settings
 
 router = APIRouter(prefix="/offers", tags=["offers"])
 
 
 def _to_out(offer: Offer) -> OfferOut:
-    API = "http://localhost:8000"
+    API = settings.API_URL
     img = None
     if offer.product.images:
         main = next((i for i in offer.product.images if i.is_main), offer.product.images[0])

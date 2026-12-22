@@ -11,6 +11,7 @@ import { ArrowLeft, MoreVertical, Star, MessageCircle, ShoppingBag, Share2, Link
 import FavoriteButton from "@/components/ui/FavoriteButton";
 import ReviewList from "@/components/productos/ReviewList";
 import OfferModal from "@/components/ui/OfferModal";
+import { API_URL } from "@/lib/config";
 
 interface RatingSummary { average: number; count: number; }
 
@@ -28,7 +29,7 @@ export default function ProductPage() {
   const { add } = useCart();
   const { user, hydrate } = useAuth();
   const router = useRouter();
-  const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const API = API_URL;
 
   useEffect(() => { hydrate(); }, [hydrate]);
 

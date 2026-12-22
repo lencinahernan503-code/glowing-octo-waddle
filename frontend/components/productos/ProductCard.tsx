@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/types";
 import FavoriteButton from "@/components/ui/FavoriteButton";
+import { API_URL } from "@/lib/config";
 
 interface Props {
   product: Product;
@@ -45,7 +46,7 @@ function SellerAvatar({ name, id }: { name?: string; id: number }) {
 
 export default function ProductCard({ product, compact = false }: Props) {
   const mainImage = product.images.find((i) => i.is_main) || product.images[0];
-  const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const API = API_URL;
 
   if (compact) {
     return (

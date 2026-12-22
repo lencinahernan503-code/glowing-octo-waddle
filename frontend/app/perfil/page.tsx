@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useAuth } from "@/hooks/useAuth";
 import { api } from "@/lib/api";
 import Image from "next/image";
+import { API_URL } from "@/lib/config";
 import {
   ShoppingBag, Heart, Settings, HelpCircle, LogOut,
   ChevronRight, Star, Shield, Store, Truck, Tag, Package, TrendingUp, Camera
 } from "lucide-react";
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = API_URL;
 
 export default function ProfilePage() {
   const { user, logout, hydrate } = useAuth();

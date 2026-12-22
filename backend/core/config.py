@@ -22,8 +22,9 @@ class Settings(BaseSettings):
     MAIL_SSL_TLS: bool = False
     EMAILS_ENABLED: bool = False  # Poner True cuando configures las credenciales SMTP
 
-    FRONTEND_URL: str = "http://localhost:3000"
-    ALLOWED_ORIGINS: str = "http://localhost:3000"  # separar con coma para múltiples
+    API_URL: str = "https://feriant-api.onrender.com"
+    FRONTEND_URL: str = "https://frontend-amber-ten-79.vercel.app"
+    ALLOWED_ORIGINS: str = "https://frontend-amber-ten-79.vercel.app,http://localhost:3000"  # separar con coma para múltiples
 
     # Subida de imágenes (local por defecto, S3 en producción)
     UPLOAD_DIR: str = "uploads"

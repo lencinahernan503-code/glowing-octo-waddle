@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { Product } from "@/types";
 import Image from "next/image";
 import { Plus, Eye, EyeOff, Package, TrendingUp, ArrowLeft, ShoppingBag, Pencil, Trash2 } from "lucide-react";
+import { API_URL } from "@/lib/config";
 
 export default function SellerDashboard() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -122,7 +123,7 @@ export default function SellerDashboard() {
                 <div className="w-16 h-16 rounded-xl bg-gray-100 shrink-0 overflow-hidden relative">
                   {p.images[0] ? (
                     <Image
-                      src={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}${p.images[0].url}`}
+                      src={`${API_URL}${p.images[0].url}`}
                       alt={p.title}
                       fill
                       className="object-cover"
