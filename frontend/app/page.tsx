@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { Product } from "@/types";
 import ProductCard from "@/components/productos/ProductCard";
 import Link from "next/link";
-import { Bell, ShoppingBag, ChevronRight, Search, Star, Zap, Shield } from "lucide-react";
+import { Bell, ShoppingBag, ChevronRight, Search, Star, Zap, Shield, Share2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 const CATEGORIES = [
@@ -232,6 +232,16 @@ export default function HomePage() {
             </Link>
           </div>
         )}
+
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent("Descubrí Feriant: comprá y vendé ropa, calzado y accesorios. Encontrá prendas únicas o publicá gratis: https://frontend-amber-ten-79.vercel.app")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 rounded-2xl border border-green-200 bg-green-50 py-3 text-sm font-bold text-green-700"
+        >
+          <Share2 size={16} />
+          Compartir Feriant por WhatsApp
+        </a>
       </div>
     </div>
   );

@@ -7,29 +7,30 @@ import GoogleProvider from "@/components/providers/GoogleProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Feriant", template: "%s | Feriant" },
-  description: "La comunidad de moda donde todos pueden vender y encontrar lo que aman. Ropa, accesorios y más.",
-  keywords: ["feriant", "ropa", "marketplace", "moda", "argentina", "comprar ropa", "vender ropa"],
+  title: { default: "Feriant | Comprá y vendé moda", template: "%s | Feriant" },
+  description: "Comprá y vendé ropa, calzado y accesorios en Feriant. Encontrá prendas únicas o publicá gratis en el marketplace de moda argentino.",
+  keywords: ["Feriant", "comprar ropa online", "vender ropa", "marketplace de moda", "ropa usada", "moda argentina", "calzado", "accesorios"],
   authors: [{ name: "Feriant" }],
   creator: "Feriant",
-  metadataBase: new URL("https://frontend-production-df10b.up.railway.app"),
+  metadataBase: new URL("https://frontend-amber-ten-79.vercel.app"),
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://frontend-production-df10b.up.railway.app",
+    url: "https://frontend-amber-ten-79.vercel.app",
     siteName: "Feriant",
-    title: "Feriant — Tu estilo, tu precio",
-    description: "La comunidad de moda donde todos pueden vender y encontrar lo que aman.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Feriant" }],
+    title: "Feriant | Comprá y vendé moda",
+    description: "Encontrá prendas únicas o publicá gratis en el marketplace de moda argentino.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Feriant — Comprá y vendé moda" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Feriant — Tu estilo, tu precio",
-    description: "La comunidad de moda donde todos pueden vender y encontrar lo que aman.",
-    images: ["/og-image.png"],
+    title: "Feriant | Comprá y vendé moda",
+    description: "Encontrá prendas únicas o publicá gratis en el marketplace de moda argentino.",
+    images: ["/opengraph-image"],
   },
   manifest: "/manifest.json",
-  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  icons: { icon: "/icon.svg", apple: "/icon-192.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
