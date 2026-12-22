@@ -72,7 +72,6 @@ export default function ProfilePage() {
     ...(user.role === "seller" ? [
       { href: "/vendedor", icon: Store, label: "Mi tienda", color: "text-primary-600", bg: "bg-primary-50" },
       { href: "/vendedor/ventas", icon: Package, label: "Mis ventas", color: "text-green-600", bg: "bg-green-50" },
-      { href: "/suscripcion", icon: TrendingUp, label: "Mi suscripción", color: "text-violet-600", bg: "bg-violet-50" },
       { href: "/vendedor/envios", icon: Truck, label: "Envíos", color: "text-orange-500", bg: "bg-orange-50" },
     ] : []),
     ...(user.role === "admin" ? [

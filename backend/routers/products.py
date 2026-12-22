@@ -76,6 +76,14 @@ def list_products(
     return {"items": [ProductOut.model_validate(p) for p in items], "total": total, "skip": skip, "limit": limit}
 
 
+@router.get("/seller/my-products", response_model=List[ProductOut])
+def my_products(
+    current_user: User = Depends(require_seller),
+    db: Session = Depends(get_db),
+):
+    return db.query(Product).filter(Product.seller_id == current_user.id).all()
+
+
 @router.get("/{product_id}", response_model=ProductOut)
 def get_product(product_id: int, db: Session = Depends(get_db)):
     product = db.query(Product).filter(Product.id == product_id, Product.is_active == True).first()
@@ -90,17 +98,12 @@ def create_product(
     current_user: User = Depends(require_seller),
     db: Session = Depends(get_db),
 ):
-    if current_user.role != UserRole.admin:
-        sub = db.query(Subscription).filter(
-            Subscription.user_id == current_user.id,
-            Subscription.status == SubscriptionStatus.active,
-            Subscription.end_date > datetime.now(timezone.utc),
-        ).first()
-        if not sub:
-            raise HTTPException(
-                status_code=402,
-                detail="Necesitás una suscripción activa para publicar productos"
-            )
+    if data.price <= 0:
+        raise HTTPException(status_code=400, detail="El precio debe ser mayor que cero")
+    if not data.sizes:
+        raise HTTPException(status_code=400, detail="Agregá al menos un talle")
+    if any(s.stock < 1 for s in data.sizes):
+        raise HTTPException(status_code=400, detail="El stock debe ser mayor que cero")
 
     product = Product(
         seller_id=current_user.id,
@@ -186,11 +189,3 @@ def delete_product(
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     product.is_active = False
     db.commit()
-
-
-@router.get("/seller/my-products", response_model=List[ProductOut])
-def my_products(
-    current_user: User = Depends(require_seller),
-    db: Session = Depends(get_db),
-):
-    return db.query(Product).filter(Product.seller_id == current_user.id).all()

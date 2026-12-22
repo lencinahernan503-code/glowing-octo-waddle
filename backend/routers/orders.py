@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 from core.database import get_db
 from core.deps import get_current_user, require_seller
-from models.user import User
+from models.user import User, UserRole
 from models.product import Product, ProductSize
 from models.order import Order, OrderItem, OrderStatus
 from schemas.order import OrderCreate, OrderOut
@@ -24,9 +24,14 @@ def create_order(
     items_data = []
 
     for item in data.items:
+        if item.quantity < 1:
+            raise HTTPException(status_code=400, detail="La cantidad debe ser mayor que cero")
+
         product = db.query(Product).filter(Product.id == item.product_id, Product.is_active == True).first()
         if not product:
             raise HTTPException(status_code=404, detail=f"Producto {item.product_id} no encontrado")
+        if product.seller_id == current_user.id:
+            raise HTTPException(status_code=400, detail="No podés comprar tus propios productos")
 
         size = db.query(ProductSize).filter(
             ProductSize.product_id == item.product_id,
@@ -74,8 +79,8 @@ def create_order(
             ],
             "external_reference": str(order.id),
             "back_urls": {
-                "success": "http://localhost:3000/checkout/success",
-                "failure": "http://localhost:3000/checkout/failure",
+                "success": f"{settings.FRONTEND_URL}/checkout/success",
+                "failure": f"{settings.FRONTEND_URL}/checkout/failure",
             },
             "auto_return": "approved",
         }
@@ -150,6 +155,12 @@ def update_order_status(
     order = db.query(Order).filter(Order.id == order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Orden no encontrada")
+
+    if current_user.role != UserRole.admin:
+        owns_item = any(item.product.seller_id == current_user.id for item in order.items)
+        if not owns_item:
+            raise HTTPException(status_code=403, detail="Solo podés actualizar tus propias ventas")
+
     order.status = new_status
     db.commit()
     db.refresh(order)

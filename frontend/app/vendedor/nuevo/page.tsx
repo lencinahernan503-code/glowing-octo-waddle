@@ -1,9 +1,8 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
-import { ArrowLeft, Camera, Plus, X, Crown } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft, Camera, Plus, X } from "lucide-react";
 
 const CATEGORIES = [
   { value: "remeras", label: "Remeras / Tops" },
@@ -40,13 +39,6 @@ export default function NewProductPage() {
   });
   const [sizes, setSizes] = useState<{ size: string; stock: string }[]>([]);
   const [customSize, setCustomSize] = useState("");
-  const [hasSub, setHasSub] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    api.get("/subscriptions/my-subscription")
-      .then(({ data }) => setHasSub(data.active))
-      .catch(() => setHasSub(false));
-  }, []);
 
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -88,6 +80,7 @@ export default function NewProductPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.category) { setError("Seleccioná una categoría"); return; }
+    if (!form.price || parseFloat(form.price) <= 0) { setError("Ingresá un precio mayor que cero"); return; }
     if (sizes.length === 0 && !isAccesorio) { setError("Agregá al menos un talle"); return; }
     setLoading(true);
     setError("");
@@ -111,40 +104,11 @@ export default function NewProductPage() {
       }
       router.push("/vendedor");
     } catch (err: any) {
-      if (err.response?.status === 402) {
-        router.push("/suscripcion");
-        return;
-      }
       setError(err.response?.data?.detail || "Error al publicar");
     } finally {
       setLoading(false);
     }
   };
-
-  if (hasSub === null) return (
-    <div className="flex justify-center items-center min-h-screen">
-      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600" />
-    </div>
-  );
-
-  if (!hasSub) return (
-    <div className="max-w-lg mx-auto bg-white min-h-screen flex flex-col items-center justify-center px-6 pb-24">
-      <div className="w-24 h-24 rounded-full bg-primary-50 flex items-center justify-center mb-6">
-        <Crown size={48} className="text-primary-600" />
-      </div>
-      <h2 className="text-2xl font-black text-gray-900 mb-2 text-center">Suscripción requerida</h2>
-      <p className="text-gray-400 text-center mb-8 text-sm">
-        Para publicar productos necesitás el Plan Vendedor por $5.000/mes.
-      </p>
-      <Link href="/suscripcion"
-        className="w-full bg-primary-600 text-white font-bold py-4 rounded-2xl text-sm text-center block mb-3">
-        Ver planes y suscribirme
-      </Link>
-      <button onClick={() => router.back()} className="text-gray-400 text-sm font-medium">
-        Volver
-      </button>
-    </div>
-  );
 
   return (
     <div className="max-w-lg mx-auto bg-gray-50 min-h-screen pb-24">
