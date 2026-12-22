@@ -36,12 +36,12 @@ export default function SerVendedorPage() {
         </div>
         <h2 className="text-2xl font-black text-gray-900 mb-2 text-center">¡Ya sos vendedor!</h2>
         <p className="text-gray-400 text-center mb-8 text-sm">
-          Tu tienda está lista. Ahora podés publicar productos y empezar a vender.
+          Tu tienda está lista. Publicá gratis tu primer producto y empezá a vender.
         </p>
         <button
           onClick={() => router.push("/vendedor/nuevo")}
           className="w-full bg-primary-600 text-white font-bold py-4 rounded-2xl text-sm mb-3">
-          Publicar mi primer producto
+          Publicar mi primer producto gratis
         </button>
         <button
           onClick={() => router.push("/vendedor")}
@@ -65,12 +65,12 @@ export default function SerVendedorPage() {
       <div className="px-4 pt-6 space-y-4">
         {/* Beneficios */}
         <div className="bg-primary-600 rounded-2xl p-5 text-white">
-          <p className="font-black text-lg mb-4">¿Por qué vender en Feriant?</p>
+          <p className="font-black text-lg mb-4">Tu tienda online, gratis para empezar</p>
           <div className="space-y-3">
             {[
-              { Icon: Tag, text: "Publicá gratis — sin comisiones hasta tu primera venta" },
+              { Icon: Tag, text: "Publicá tus prendas gratis y sin suscripción" },
               { Icon: MessageCircle, text: "Chat directo con compradores interesados" },
-              { Icon: TrendingUp, text: "Recibí ofertas y negociá el precio" },
+              { Icon: TrendingUp, text: "Recibí ofertas y empezá a vender" },
             ].map(({ Icon, text }) => (
               <div key={text} className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -137,7 +137,7 @@ export default function SerVendedorPage() {
         </form>
 
         <p className="text-center text-xs text-gray-400 px-4">
-          Al continuar aceptás los términos de Feriant. Tu rol cambiará de Comprador a Vendedor.
+          Al continuar aceptás los términos de Feriant. Podrás publicar productos gratis y administrar tus ventas.
         </p>
       </div>
     </div>

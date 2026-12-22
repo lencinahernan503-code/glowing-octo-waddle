@@ -59,7 +59,16 @@ export default function BottomNav() {
   const navItems = [
     { href: "/", icon: Home, label: "Inicio" },
     { href: "/explorar", icon: Search, label: "Explorar" },
-    { href: user?.role === "seller" ? "/vendedor/nuevo" : "/auth/login", icon: Plus, label: "Vender", isCenter: true },
+    {
+      href: user?.role === "seller"
+        ? "/vendedor/nuevo"
+        : user?.role === "buyer"
+          ? "/perfil/ser-vendedor"
+          : "/auth/register?role=seller",
+      icon: Plus,
+      label: "Vender",
+      isCenter: true,
+    },
     { href: "/mensajes", icon: MessageCircle, label: "Mensajes", badge: unreadMsgs },
     { href: "/notificaciones", icon: Bell, label: "Notifs", badge: unreadNotifs },
     { href: "/perfil", icon: User, label: "Perfil", badge: cartCount > 0 && pathname !== "/carrito" ? cartCount : 0 },

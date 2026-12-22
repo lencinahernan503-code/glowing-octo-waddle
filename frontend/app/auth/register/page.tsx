@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
@@ -15,6 +15,12 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("role") === "seller") {
+      setForm((current) => ({ ...current, role: "seller" }));
+    }
+  }, []);
 
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -104,7 +110,7 @@ export default function RegisterPage() {
         )}
 
         <button type="submit" disabled={loading} className="btn-primary">
-          {loading ? "Creando cuenta..." : "Crear cuenta gratis"}
+          {loading ? "Creando cuenta..." : form.role === "seller" ? "Crear cuenta y publicar gratis" : "Crear cuenta gratis"}
         </button>
 
         <div className="flex items-center gap-3">

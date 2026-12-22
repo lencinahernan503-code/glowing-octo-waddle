@@ -21,6 +21,11 @@ export default function HomePage() {
   const [featured, setFeatured] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const { user, hydrate } = useAuth();
+  const sellerHref = user?.role === "seller"
+    ? "/vendedor/nuevo"
+    : user?.role === "buyer"
+      ? "/perfil/ser-vendedor"
+      : "/auth/register?role=seller";
 
   useEffect(() => { hydrate(); }, [hydrate]);
 
@@ -75,9 +80,9 @@ export default function HomePage() {
           <h2 className="text-lg font-black leading-tight mb-3">
             Comprá y vendé<br />sin comisiones
           </h2>
-          <Link href={user ? "/explorar" : "/auth/register"}
+          <Link href={user?.role === "seller" ? "/vendedor/nuevo" : user ? "/explorar" : "/auth/register?role=seller"}
             className="bg-white text-primary-600 font-bold py-2 px-5 rounded-xl text-sm inline-block">
-            {user ? "Explorar ahora" : "Crear cuenta gratis"}
+            {user?.role === "seller" ? "Publicar gratis" : user ? "Explorar ahora" : "Empezar a vender gratis"}
           </Link>
         </div>
 
@@ -154,9 +159,9 @@ export default function HomePage() {
               <p className="text-5xl mb-3">🛍️</p>
               <p className="text-gray-500 font-medium">Aún no hay productos</p>
               <p className="text-gray-400 text-sm mt-1">¡Sé el primero en publicar!</p>
-              <Link href="/vendedor/nuevo"
+              <Link href={sellerHref}
                 className="inline-block mt-4 bg-primary-600 text-white font-semibold px-6 py-3 rounded-2xl text-sm">
-                Publicar producto
+                Empezar a vender gratis
               </Link>
             </div>
           ) : (
@@ -226,9 +231,9 @@ export default function HomePage() {
           <div className="bg-white rounded-2xl p-5 border border-gray-100">
             <p className="font-black text-gray-900 text-lg mb-1">¿Tenés ropa sin usar?</p>
             <p className="text-gray-400 text-sm mb-4">Publicá gratis y llegá a miles de compradores.</p>
-            <Link href="/auth/register"
+            <Link href={sellerHref}
               className="bg-primary-600 text-white font-bold py-3 px-5 rounded-xl text-sm inline-block w-full text-center">
-              Empezar a vender
+              Abrir mi tienda gratis
             </Link>
           </div>
         )}
